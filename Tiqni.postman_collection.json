@@ -1,0 +1,782 @@
+{
+  "info": {
+    "name": "Tiqni API",
+    "_postman_id": "tiqni-api-collection-2026",
+    "description": "Complete API collection for Tiqni — covers all public, admin, upload, and CRM endpoints.\n\n## How to use\n\n1. Set `baseUrl` variable (default: http://localhost:4000)\n2. Run **Auth → Login** first — it auto-saves the JWT to `{{token}}` for all admin requests\n3. Most create requests save the created `_id` into a variable for follow-up update/delete\n\n## Variables\n\n- `baseUrl` — API base URL\n- `token` — JWT (auto-filled after login)\n- `projectId` / `postId` / `testimonialId` / `faqId` / `teamMemberId` / `clientLogoId` / `contactId` / `subscriberId` — auto-filled by create requests\n- `adminEmail` / `adminPassword` — login creds\n- `postSlug` / `projectSlug` — example slugs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "adminEmail", "value": "admin@tiqni.com", "type": "string" },
+    { "key": "adminPassword", "value": "Admin@123", "type": "string" },
+    { "key": "projectId", "value": "", "type": "string" },
+    { "key": "postId", "value": "", "type": "string" },
+    { "key": "testimonialId", "value": "", "type": "string" },
+    { "key": "faqId", "value": "", "type": "string" },
+    { "key": "teamMemberId", "value": "", "type": "string" },
+    { "key": "clientLogoId", "value": "", "type": "string" },
+    { "key": "contactId", "value": "", "type": "string" },
+    { "key": "subscriberId", "value": "", "type": "string" },
+    { "key": "postSlug", "value": "why-nextjs", "type": "string" },
+    { "key": "projectSlug", "value": "fashion-store", "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (saves token)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Has accessToken', () => pm.expect(json.accessToken).to.be.a('string'));",
+                  "pm.collectionVariables.set('token', json.accessToken);",
+                  "console.log('Token saved');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Public — Projects",
+      "item": [
+        {
+          "name": "List visible projects",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/projects", "host": ["{{baseUrl}}"], "path": ["projects"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Returns array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get project by slug",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/projects/{{projectSlug}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["projects", "{{projectSlug}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public — Posts (Blog)",
+      "item": [
+        {
+          "name": "List published posts",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/posts", "host": ["{{baseUrl}}"], "path": ["posts"] }
+          }
+        },
+        {
+          "name": "Get post by slug",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{postSlug}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["posts", "{{postSlug}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public — Testimonials",
+      "item": [
+        {
+          "name": "List visible testimonials",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/testimonials", "host": ["{{baseUrl}}"], "path": ["testimonials"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public — FAQs / Team / Client Logos / Settings",
+      "item": [
+        {
+          "name": "List visible FAQs",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/faqs", "host": ["{{baseUrl}}"], "path": ["faqs"] }
+          }
+        },
+        {
+          "name": "List visible team members",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/team", "host": ["{{baseUrl}}"], "path": ["team"] }
+          }
+        },
+        {
+          "name": "List visible client logos",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/client-logos", "host": ["{{baseUrl}}"], "path": ["client-logos"] }
+          }
+        },
+        {
+          "name": "Get site settings",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/settings", "host": ["{{baseUrl}}"], "path": ["settings"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public — Contact + Newsletter",
+      "item": [
+        {
+          "name": "Submit contact form",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/contacts", "host": ["{{baseUrl}}"], "path": ["contacts"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"أحمد المالكي\",\n  \"email\": \"ahmad@example.com\",\n  \"phone\": \"+966500000000\",\n  \"serviceType\": \"web\",\n  \"message\": \"أحتاج موقع لشركتي، يحتوي على لوحة تحكم ودفع إلكتروني. ميزانيتي 30 ألف ريال.\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json._id) pm.collectionVariables.set('contactId', json._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Subscribe to newsletter",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/newsletter/subscribe", "host": ["{{baseUrl}}"], "path": ["newsletter", "subscribe"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newsletter@example.com\",\n  \"source\": \"newsletter\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Subscribe (lead_magnet source)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/newsletter/subscribe", "host": ["{{baseUrl}}"], "path": ["newsletter", "subscribe"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"download@example.com\",\n  \"source\": \"lead_magnet\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Upload",
+      "item": [
+        {
+          "name": "Upload image (JWT required)",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/upload", "host": ["{{baseUrl}}"], "path": ["upload"] },
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": [] }]
+            },
+            "description": "Select an image file in the `file` field. Returns `{ url: string }`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin — Projects",
+      "item": [
+        {
+          "name": "List all projects",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/projects", "host": ["{{baseUrl}}"], "path": ["admin", "projects"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (Array.isArray(json) && json.length > 0) pm.collectionVariables.set('projectId', json[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/admin/projects", "host": ["{{baseUrl}}"], "path": ["admin", "projects"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"مشروع تجريبي\",\n  \"description\": \"وصف قصير للمشروع.\",\n  \"image\": \"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200\",\n  \"tags\": [\"Next.js\", \"MongoDB\"],\n  \"category\": \"web\",\n  \"stackType\": \"fullstack\",\n  \"liveUrl\": \"https://example.com\",\n  \"repoUrl\": \"https://github.com/tiqni/demo\",\n  \"clientName\": \"عميل تجريبي\",\n  \"challenge\": \"العميل احتاج لمنصة سريعة.\",\n  \"solution\": \"بنينا منصة بـ Next.js.\",\n  \"results\": \"زادت المبيعات 40%.\",\n  \"longContent\": \"<p>تفاصيل المشروع الكاملة...</p>\",\n  \"gallery\": [],\n  \"isVisible\": true,\n  \"order\": 10\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json._id) pm.collectionVariables.set('projectId', json._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update project",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/admin/projects/{{projectId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "projects", "{{projectId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"مشروع تجريبي (محدّث)\",\n  \"stackType\": \"frontend\",\n  \"isVisible\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete project",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/admin/projects/{{projectId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "projects", "{{projectId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin — Posts",
+      "item": [
+        {
+          "name": "List all posts",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/posts", "host": ["{{baseUrl}}"], "path": ["admin", "posts"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (Array.isArray(json) && json.length > 0) pm.collectionVariables.set('postId', json[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create post",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/admin/posts", "host": ["{{baseUrl}}"], "path": ["admin", "posts"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"مقال تجريبي\",\n  \"excerpt\": \"ملخص قصير عن المقال.\",\n  \"content\": \"<p>محتوى المقال الكامل بصيغة HTML.</p>\",\n  \"coverImage\": \"https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200\",\n  \"tags\": [\"تقنية\", \"تطوير\"],\n  \"isPublished\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json._id) pm.collectionVariables.set('postId', json._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update post",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/admin/posts/{{postId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "posts", "{{postId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"مقال محدّث\",\n  \"isPublished\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete post",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/admin/posts/{{postId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "posts", "{{postId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin — Testimonials",
+      "item": [
+        {
+          "name": "List all testimonials",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/testimonials", "host": ["{{baseUrl}}"], "path": ["admin", "testimonials"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (Array.isArray(json) && json.length > 0) pm.collectionVariables.set('testimonialId', json[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create testimonial",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/admin/testimonials", "host": ["{{baseUrl}}"], "path": ["admin", "testimonials"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientName\": \"محمد العتيبي\",\n  \"clientTitle\": \"مدير شركة X\",\n  \"content\": \"تجربة ممتازة، أنصح بهم.\",\n  \"rating\": 5,\n  \"isVisible\": true,\n  \"order\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json._id) pm.collectionVariables.set('testimonialId', json._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update testimonial",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/admin/testimonials/{{testimonialId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "testimonials", "{{testimonialId}}"]
+            },
+            "body": { "mode": "raw", "raw": "{\n  \"rating\": 4\n}" }
+          }
+        },
+        {
+          "name": "Delete testimonial",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/admin/testimonials/{{testimonialId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "testimonials", "{{testimonialId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin — Contacts (CRM)",
+      "item": [
+        {
+          "name": "List all contacts",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/contacts", "host": ["{{baseUrl}}"], "path": ["admin", "contacts"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (Array.isArray(json) && json.length > 0) pm.collectionVariables.set('contactId', json[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update contact status only",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/admin/contacts/{{contactId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "contacts", "{{contactId}}", "status"]
+            },
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"in_review\"\n}" }
+          }
+        },
+        {
+          "name": "Update contact (CRM — notes/tags/followUp)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/admin/contacts/{{contactId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "contacts", "{{contactId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"in_review\",\n  \"notes\": \"اتصلت به يوم الثلاثاء، طلب عرض سعر تفصيلي.\",\n  \"tags\": [\"مهم\", \"عميل سابق\"],\n  \"followUpAt\": \"2026-06-01T10:00:00.000Z\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin — Settings",
+      "item": [
+        {
+          "name": "Get settings",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/settings", "host": ["{{baseUrl}}"], "path": ["admin", "settings"] }
+          }
+        },
+        {
+          "name": "Update settings",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/admin/settings", "host": ["{{baseUrl}}"], "path": ["admin", "settings"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"statsProjects\": \"100+\",\n  \"statsClients\": \"60+\",\n  \"statsYears\": \"4+\",\n  \"statsTech\": \"25+\",\n  \"contactEmail\": \"hello@tiqni.com\",\n  \"contactPhone\": \"+966 50 000 0000\",\n  \"contactAddress\": \"الرياض، السعودية\",\n  \"contactIntro\": \"ابعث لنا تفاصيل مشروعك.\",\n  \"footerTagline\": \"صُنع بشغف في السعودية.\",\n  \"whatsappNumber\": \"966500000000\",\n  \"calendlyUrl\": \"https://calendly.com/tiqni\",\n  \"leadMagnetUrl\": \"https://example.com/guide.pdf\",\n  \"leadMagnetTitle\": \"دليل بناء MVP في 14 يوم\",\n  \"linkedinUrl\": \"https://linkedin.com/company/tiqni\",\n  \"twitterUrl\": \"https://twitter.com/tiqni\",\n  \"instagramUrl\": \"https://instagram.com/tiqni\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin — FAQs",
+      "item": [
+        {
+          "name": "List all FAQs",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/faqs", "host": ["{{baseUrl}}"], "path": ["admin", "faqs"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (Array.isArray(json) && json.length > 0) pm.collectionVariables.set('faqId', json[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create FAQ",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/admin/faqs", "host": ["{{baseUrl}}"], "path": ["admin", "faqs"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"كم يستغرق بناء موقع كامل؟\",\n  \"answer\": \"من 4 إلى 8 أسابيع حسب التعقيد.\",\n  \"isVisible\": true,\n  \"order\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json._id) pm.collectionVariables.set('faqId', json._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update FAQ",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/admin/faqs/{{faqId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "faqs", "{{faqId}}"]
+            },
+            "body": { "mode": "raw", "raw": "{\n  \"answer\": \"من 6 إلى 10 أسابيع.\"\n}" }
+          }
+        },
+        {
+          "name": "Delete FAQ",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/admin/faqs/{{faqId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "faqs", "{{faqId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin — Team",
+      "item": [
+        {
+          "name": "List all team members",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/team", "host": ["{{baseUrl}}"], "path": ["admin", "team"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (Array.isArray(json) && json.length > 0) pm.collectionVariables.set('teamMemberId', json[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create team member",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/admin/team", "host": ["{{baseUrl}}"], "path": ["admin", "team"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"خالد العمري\",\n  \"role\": \"مهندس برمجيات\",\n  \"bio\": \"خبرة 8 سنوات في تطوير الويب.\",\n  \"avatar\": \"\",\n  \"linkedinUrl\": \"https://linkedin.com/in/example\",\n  \"twitterUrl\": \"\",\n  \"githubUrl\": \"https://github.com/example\",\n  \"isVisible\": true,\n  \"order\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json._id) pm.collectionVariables.set('teamMemberId', json._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update team member",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/admin/team/{{teamMemberId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "team", "{{teamMemberId}}"]
+            },
+            "body": { "mode": "raw", "raw": "{\n  \"role\": \"مدير تقني (CTO)\"\n}" }
+          }
+        },
+        {
+          "name": "Delete team member",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/admin/team/{{teamMemberId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "team", "{{teamMemberId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin — Client Logos",
+      "item": [
+        {
+          "name": "List all client logos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/client-logos", "host": ["{{baseUrl}}"], "path": ["admin", "client-logos"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (Array.isArray(json) && json.length > 0) pm.collectionVariables.set('clientLogoId', json[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create client logo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/admin/client-logos", "host": ["{{baseUrl}}"], "path": ["admin", "client-logos"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Acme Corp\",\n  \"logo\": \"https://via.placeholder.com/200x80/000000/FFFFFF?text=ACME\",\n  \"websiteUrl\": \"https://acme.example.com\",\n  \"isVisible\": true,\n  \"order\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json._id) pm.collectionVariables.set('clientLogoId', json._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update client logo",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/admin/client-logos/{{clientLogoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "client-logos", "{{clientLogoId}}"]
+            },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Acme Corp (الجديد)\"\n}" }
+          }
+        },
+        {
+          "name": "Delete client logo",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/admin/client-logos/{{clientLogoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "client-logos", "{{clientLogoId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin — Subscribers",
+      "item": [
+        {
+          "name": "List all subscribers",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/subscribers", "host": ["{{baseUrl}}"], "path": ["admin", "subscribers"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (Array.isArray(json) && json.length > 0) pm.collectionVariables.set('subscriberId', json[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete subscriber",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/admin/subscribers/{{subscriberId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "subscribers", "{{subscriberId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

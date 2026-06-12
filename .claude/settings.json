@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm --version)",
+      "Bash(pnpm --filter web typecheck)",
+      "Bash(pnpm --filter web build)"
+    ]
+  }
+}

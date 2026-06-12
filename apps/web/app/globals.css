@@ -1,0 +1,329 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Tiqni — Design System
+ * A modern tech-agency palette: cool slate canvas, electric indigo brand,
+ * and a fuchsia accent for marketing energy. Tuned for an Arabic-first
+ * (RTL) reading experience.
+ */
+
+@layer base {
+  :root {
+    /* Surfaces — cool, airy slate-white with a visible indigo undertone */
+    --background: 233 60% 97%;
+    --foreground: 232 24% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 232 24% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 232 24% 11%;
+
+    /* Brand — electric indigo.
+       Tuned to 52% lightness so white-on-primary (buttons) and primary-as-text
+       both clear WCAG AA 4.5:1 on the slate-white canvas. */
+    --primary: 245 64% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Neutrals — indigo-tinted slate */
+    --secondary: 235 40% 92%;
+    --secondary-foreground: 232 24% 15%;
+    --muted: 234 34% 93%;
+    --muted-foreground: 232 14% 38%;
+
+    /* Tinted accent surface (clear indigo wash) */
+    --accent: 245 75% 92%;
+    --accent-foreground: 245 62% 40%;
+
+    /* Feedback */
+    --destructive: 0 72% 49%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 55% 33%;
+    --success-foreground: 0 0% 100%;
+
+    /* Lines + focus */
+    --border: 233 28% 86%;
+    --input: 233 28% 83%;
+    --ring: 245 64% 52%;
+
+    /* Fixed brand fuchsia — second stop of the indigo→fuchsia brand gradient.
+       Theme-independent, so it is defined once and inherited by .dark. */
+    --brand-accent: 295 72% 56%;
+
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    /* Surfaces — deep navy slate */
+    --background: 232 20% 8%;
+    --foreground: 228 24% 93%;
+    --card: 232 18% 11%;
+    --card-foreground: 228 24% 93%;
+    --popover: 232 18% 11%;
+    --popover-foreground: 228 24% 93%;
+
+    /* Brand — lifted indigo for dark surfaces */
+    --primary: 240 84% 73%;
+    --primary-foreground: 232 24% 10%;
+
+    --secondary: 231 14% 18%;
+    --secondary-foreground: 228 24% 93%;
+    --muted: 231 14% 17%;
+    --muted-foreground: 229 13% 68%;
+
+    --accent: 243 30% 24%;
+    --accent-foreground: 238 85% 83%;
+
+    --destructive: 0 65% 56%;
+    --destructive-foreground: 228 24% 96%;
+    --success: 152 45% 48%;
+    --success-foreground: 232 24% 10%;
+
+    --border: 231 12% 21%;
+    --input: 231 12% 27%;
+    --ring: 240 84% 73%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchored sections for the sticky 4rem navbar */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    /* Sections stream in client-side and locale switches reflow the whole
+       tree — the browser's scroll anchoring "corrections" yank the page
+       around, so keep scroll position purely under our control. */
+    overflow-anchor: none;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+    text-rendering: optimizeLegibility;
+  }
+  /* Balanced multi-line headings; pretty wrapping for body copy.
+     Headings carry the brand voice in the Alexandria display face
+     (falls back to Cairo where the variable isn't loaded, e.g. admin). */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Tighten tracking on display headings — Latin only, so Arabic
+     letter connections are never disturbed. */
+  html[lang='en'] :is(h1, h2, h3) {
+    letter-spacing: -0.018em;
+  }
+  ::selection {
+    background-color: hsl(var(--primary) / 0.2);
+    color: hsl(var(--foreground));
+  }
+  /* Anchored sections clear the sticky navbar */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+  /* Branded keyboard-focus fallback for any interactive element that does
+     not define its own ring. Components using ring-based focus set
+     `outline: none` themselves, so this never doubles up. */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  select:focus-visible,
+  [role='button']:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer base {
+  /* Refined, unobtrusive scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.5);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  /* Soft radial brand glow used behind hero / CTA bands */
+  .brand-glow {
+    background: radial-gradient(
+      60% 60% at 50% 0%,
+      hsl(var(--primary) / 0.18) 0%,
+      transparent 70%
+    );
+  }
+
+  /* Shared keyboard-focus ring — one consistent, branded focus token
+     for every interactive element that isn't the <Button> component. */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+  /* Inset variant for full-bleed controls (e.g. accordion rows) where an
+     offset ring would clip awkwardly against a card edge. */
+  .focus-ring-inset {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring;
+  }
+
+  /* Indigo → fuchsia wordmark gradient for display headlines.
+     Starts from --primary so it stays legible in both themes. */
+  .text-gradient-brand {
+    background-image: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--brand-accent)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Deep indigo→violet band used behind the Stats section. Centralised here
+     so the decorative gradient isn't hardcoded in JSX. */
+  .stats-band {
+    background-image: linear-gradient(
+      to bottom left,
+      hsl(245 62% 48%) 0%,
+      hsl(262 60% 32%) 100%
+    );
+  }
+
+  /* Uppercase + tracked micro-label — applied to Latin only so Arabic labels
+     keep their natural letter connections (positive tracking breaks Arabic). */
+  html[lang='en'] .caps-en {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+}
+
+@layer components {
+  /*
+   * Article typography for blog / project long-form content.
+   * The `prose` class is used in templates but no typography plugin is
+   * installed, so these rules provide the editorial reading experience.
+   */
+  .prose {
+    color: hsl(var(--muted-foreground));
+    font-size: 1.0625rem;
+    line-height: 1.9;
+  }
+  .prose > :first-child {
+    margin-top: 0;
+  }
+  .prose :is(h1, h2, h3, h4) {
+    color: hsl(var(--foreground));
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 2em;
+    margin-bottom: 0.7em;
+    text-wrap: balance;
+  }
+  .prose h2 {
+    font-size: 1.6rem;
+  }
+  .prose h3 {
+    font-size: 1.3rem;
+  }
+  .prose h4 {
+    font-size: 1.1rem;
+  }
+  .prose p {
+    margin: 1.15em 0;
+  }
+  .prose a {
+    color: hsl(var(--primary));
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: hsl(var(--primary) / 0.35);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s;
+  }
+  .prose a:hover {
+    text-decoration-color: hsl(var(--primary));
+  }
+  .prose strong {
+    color: hsl(var(--foreground));
+    font-weight: 700;
+  }
+  .prose ul,
+  .prose ol {
+    margin: 1.15em 0;
+    padding-inline-start: 1.5em;
+  }
+  .prose li {
+    margin: 0.45em 0;
+  }
+  .prose ul > li {
+    list-style: disc;
+  }
+  .prose ol > li {
+    list-style: decimal;
+  }
+  .prose ul > li::marker,
+  .prose ol > li::marker {
+    color: hsl(var(--primary));
+  }
+  .prose blockquote {
+    margin: 1.6em 0;
+    padding-inline-start: 1.15rem;
+    border-inline-start: 3px solid hsl(var(--primary) / 0.5);
+    color: hsl(var(--foreground) / 0.85);
+    font-style: italic;
+  }
+  .prose img {
+    border-radius: var(--radius);
+    margin: 1.75em 0;
+  }
+  .prose code {
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+    padding: 0.15em 0.45em;
+    border-radius: 0.45em;
+    font-size: 0.9em;
+  }
+  .prose pre {
+    background: hsl(var(--secondary));
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    margin: 1.6em 0;
+    line-height: 1.7;
+  }
+  .prose pre code {
+    background: transparent;
+    padding: 0;
+  }
+  .prose hr {
+    border: 0;
+    border-top: 1px solid hsl(var(--border));
+    margin: 2.25em 0;
+  }
+  .prose :is(h1, h2, h3, h4):first-child {
+    margin-top: 0;
+  }
+}

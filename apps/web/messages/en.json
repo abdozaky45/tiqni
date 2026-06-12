@@ -1,0 +1,344 @@
+{
+  "metadata": {
+    "title": "Tiqni — App & Web Development Studio",
+    "description": "Tiqni is a software studio building mobile apps and websites and offering tech consulting for individuals and startups across the Arab world.",
+    "ogImageAlt": "Tiqni — app and web development studio"
+  },
+  "nav": {
+    "about": "About",
+    "services": "Services",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact",
+    "cta": "Start your project"
+  },
+  "hero": {
+    "badge": "A full-stack tech studio",
+    "title1": "We turn your ideas into",
+    "titleHighlight": "successful digital products",
+    "title2": "",
+    "subtitle": "A technology studio specialized in building apps, websites, and offering consulting for individuals and startups.",
+    "ctaPrimary": "Start your project",
+    "ctaSecondary": "Explore our work",
+    "trust": "Free initial consultation • We reply within 24 hours",
+    "rotate1": "successful digital products",
+    "rotate2": "successful mobile apps",
+    "rotate3": "successful websites & stores",
+    "rotate4": "successful ad campaigns",
+    "codeComment": "// every project starts here",
+    "codeIdea": "your idea"
+  },
+  "about": {
+    "eyebrow": "About us",
+    "title": "Who we are",
+    "p1": "Tiqni was founded three years ago on a simple idea: every founder in the Arab world deserves a professional tech team that understands their language and cares about their success. We started small and grew with every project. Our mission is to shorten your path from idea to a real digital product that serves your customers.",
+    "p2": "We believe in transparency, speed, and quality. We deliver on time and advise honestly — even when the answer is \"you don't need this\".",
+    "statHappyClients": "Happy clients",
+    "statProjects": "Delivered projects",
+    "statYears": "Years of experience"
+  },
+  "whyUs": {
+    "eyebrow": "Why us",
+    "title": "Why Tiqni?",
+    "subtitle": "Four reasons we're the smart choice for your next project.",
+    "speed": {
+      "title": "Fast delivery",
+      "desc": "We meet deadlines and ship a working MVP in weeks, not months."
+    },
+    "code": {
+      "title": "Clean, scalable code",
+      "desc": "Modern architecture, tests, and strict standards from day one."
+    },
+    "support": {
+      "title": "Ongoing support",
+      "desc": "We stay with you after launch — maintenance, updates, and growth."
+    },
+    "pricing": {
+      "title": "Transparent pricing",
+      "desc": "No surprises and no hidden fees — a clear quote from the start."
+    }
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "title": "Our services",
+    "subtitle": "End-to-end tech solutions, from idea to launch and growth.",
+    "mobile": {
+      "title": "Mobile apps",
+      "desc": "Native or cross-platform apps for iOS and Android."
+    },
+    "web": {
+      "title": "Web development",
+      "desc": "Marketing sites, e-commerce, and high-performance dashboards."
+    },
+    "consulting": {
+      "title": "Tech consulting",
+      "desc": "We help you pick the right tech, architecture, and tough trade-offs."
+    },
+    "marketing": {
+      "title": "Digital marketing",
+      "desc": "Targeted digital ads that bring you the right customers."
+    }
+  },
+  "process": {
+    "eyebrow": "Our process",
+    "title": "How we work",
+    "subtitle": "From idea to a shipped product in four clear stages.",
+    "discovery": {
+      "title": "Discovery",
+      "desc": "We deeply understand your needs through sessions with your team."
+    },
+    "design": {
+      "title": "Design",
+      "desc": "Interactive designs for approval — before a single line of code."
+    },
+    "develop": {
+      "title": "Development",
+      "desc": "Building in clear phases with continuous delivery for review."
+    },
+    "launch": {
+      "title": "Launch & support",
+      "desc": "Smooth launch, plus follow-up and support after delivery."
+    }
+  },
+  "projects": {
+    "eyebrow": "Our work",
+    "title": "Our projects",
+    "subtitle": "A selection of the projects we've delivered for our clients.",
+    "filterAll": "All",
+    "filterWeb": "Web",
+    "filterMobile": "Mobile",
+    "filterEcommerce": "E-commerce",
+    "filterOther": "Other",
+    "empty": "No projects in this category yet.",
+    "details": "Details",
+    "visit": "Visit",
+    "code": "Code",
+    "showAll": "See all projects",
+    "showLess": "Show less",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "results": "Results",
+    "gallery": "Gallery",
+    "back": "← Back to all projects",
+    "client": "Client",
+    "visitFull": "Visit project",
+    "startYours": "Start your project with us"
+  },
+  "team": {
+    "eyebrow": "Our team",
+    "title": "The team",
+    "subtitle": "The people behind every project we ship."
+  },
+  "dev": {
+    "all": "All",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "fullstack": "Full Stack"
+  },
+  "clientLogos": {
+    "title": "Trusted by"
+  },
+  "testimonials": {
+    "eyebrow": "Testimonials",
+    "title": "What our clients say",
+    "subtitle": "Our clients' trust is our biggest achievement."
+  },
+  "faq": {
+    "eyebrow": "Help & support",
+    "title": "Frequently asked questions",
+    "subtitle": "Clear answers to the questions we hear most."
+  },
+  "stats": {
+    "projects": "Projects delivered",
+    "clients": "Happy clients",
+    "years": "Years of experience",
+    "tech": "Technologies"
+  },
+  "leadMagnet": {
+    "badge": "Free guide",
+    "desc": "Download our free guide for practical steps to build your digital product and avoid common mistakes.",
+    "emailPlaceholder": "Your email",
+    "download": "Download now",
+    "success": "Done! We opened the guide in a new tab.",
+    "error": "Something went wrong. Try again."
+  },
+  "newsletter": {
+    "title": "Subscribe to our newsletter",
+    "subtitle": "Tech articles, tips, and Tiqni updates — straight to your inbox every week.",
+    "emailPlaceholder": "Your email",
+    "subscribe": "Subscribe",
+    "success": "Subscribed! Thank you.",
+    "error": "Something went wrong. Try again."
+  },
+  "contact": {
+    "eyebrow": "Let's start",
+    "title": "Get in touch",
+    "bookCall": "Book a free call →",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "service": "Service type",
+    "message": "Project details",
+    "submit": "Send your request",
+    "submitting": "Sending...",
+    "success": "We received your request! We'll get back to you within 24 hours.",
+    "error": "Unexpected error. Please try again.",
+    "errorName": "Name is too short",
+    "errorEmail": "Invalid email",
+    "errorMessage": "Please describe your project",
+    "serviceWeb": "Website",
+    "serviceMobile": "Mobile app",
+    "serviceConsulting": "Tech consulting",
+    "serviceMarketing": "Marketing campaign",
+    "serviceOther": "Other"
+  },
+  "footer": {
+    "sectionSite": "Site",
+    "sectionContact": "Contact",
+    "sectionLegal": "Legal",
+    "privacy": "Privacy policy",
+    "terms": "Terms & conditions",
+    "rights": "All rights reserved."
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Tech articles and ideas from the Tiqni team.",
+    "metaDescription": "Tech articles and tips from the Tiqni team on building apps, websites, and tech consulting.",
+    "empty": "No published articles yet.",
+    "back": "← Back to blog",
+    "share": "Share:",
+    "copyLink": "Copy link"
+  },
+  "cookies": {
+    "text": "We use cookies to improve your experience. By using the site you agree to this.",
+    "accept": "Accept"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "Sorry, an unexpected error occurred. Please try again or go back to the homepage.",
+    "retry": "Try again",
+    "home": "Back to home"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "metaDescription": "Learn how Tiqni collects, uses, and protects your personal data.",
+    "intro": "At Tiqni we respect the privacy of our visitors and customers. This policy explains how we collect, use, and protect your personal information.",
+    "section1Title": "Information we collect",
+    "section1": "When you contact us through the form or subscribe to our newsletter, we collect your name, email, phone number, and any details you share with us.",
+    "section2Title": "Use of information",
+    "section2": "We use your information to communicate with you about your project, send updates and content you signed up for, and improve your experience. We do not sell your data to any third party.",
+    "footer": "For any privacy inquiry, contact us by email."
+  },
+  "terms": {
+    "title": "Terms & conditions",
+    "metaDescription": "The terms and conditions governing the use of the Tiqni website and our services.",
+    "intro": "By using the Tiqni site and our services, you agree to the following terms.",
+    "section1Title": "Services",
+    "section1": "We offer software development, tech consulting, and marketing campaigns. Every project has a separate contract defining its scope, duration, and value.",
+    "section2Title": "Intellectual property",
+    "section2": "Everything delivered to the client becomes their property after full payment. We reserve the right to showcase the project as part of our marketing work unless otherwise agreed.",
+    "section3Title": "Payment",
+    "section3": "Projects are typically paid in milestones agreed in the contract. Late payments may delay delivery."
+  },
+  "common": {
+    "brand": "Tiqni",
+    "backToTop": "Back to top",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "toggleTheme": "Toggle theme",
+    "switchLang": "عربي",
+    "switchLanguage": "Switch language",
+    "close": "Close",
+    "skipToContent": "Skip to content",
+    "whatsapp": "Chat with us on WhatsApp"
+  },
+  "servicePages": {
+    "eyebrow": "Our services",
+    "whatYouGet": "What you get",
+    "whatYouGetSub": "Everything you need in one place - no hidden costs.",
+    "relatedWork": "Work we have done",
+    "otherServices": "Other services you may like",
+    "ctaBand": "Ready to start? Tell us about your project and we will reply within one business day.",
+    "cta": "Get a quote",
+    "ctaSecondary": "See our work",
+    "web": {
+      "title": "Web design & development",
+      "sub": "A fast, responsive, SEO-ready website that turns visitors into customers - whether it is a company site, an online store, or a dashboard.",
+      "features": {
+        "t1": "Responsive design",
+        "d1": "Works flawlessly on mobile, tablet, and desktop - in Arabic and English.",
+        "t2": "Speed & SEO from day one",
+        "d2": "Search-optimized architecture and load times that beat Core Web Vitals.",
+        "t3": "Content management panel",
+        "d3": "Edit your texts, images, and articles yourself - no developer needed.",
+        "t4": "Full e-commerce",
+        "d4": "Cart, local & global payment gateways, inventory and order management.",
+        "t5": "Security built in",
+        "d5": "SSL, hardening against attacks, and scheduled backups.",
+        "t6": "Ongoing support",
+        "d6": "Regular updates and technical follow-up after launch - we do not disappear."
+      }
+    },
+    "mobile": {
+      "title": "Mobile app development",
+      "sub": "iOS and Android apps with smooth UX and native performance - from idea to store release and beyond.",
+      "features": {
+        "t1": "iOS & Android together",
+        "d1": "Cross-platform apps from one codebase to save time and budget, or native when needed.",
+        "t2": "UX that has been thought through",
+        "d2": "Clean, easy Arabic-first interfaces built on real usability testing.",
+        "t3": "Notifications & engagement",
+        "d3": "Push notifications and in-app messages that bring users back.",
+        "t4": "Integrates with your systems",
+        "d4": "Payment gateways, APIs, and your existing order-management systems.",
+        "t5": "Store publishing handled",
+        "d5": "We handle App Store and Google Play submission and review hurdles.",
+        "t6": "Continuous updates",
+        "d6": "Regular releases, fast fixes, and app performance monitoring."
+      }
+    },
+    "marketing": {
+      "title": "Digital ad campaigns",
+      "sub": "Data-driven campaigns on Meta, Google, and TikTok that bring you the right customers - with a clear budget and results measured in numbers.",
+      "features": {
+        "t1": "Professional campaign management",
+        "d1": "Planning, launching, and continuously optimizing across Meta, Google, and TikTok.",
+        "t2": "Precise targeting",
+        "d2": "We reach your real audience by interest, location, and behavior - no wasted spend.",
+        "t3": "Ad creative & copy",
+        "d3": "Arabic-first images, videos, and ad copy that grab attention and drive purchases.",
+        "t4": "Landing pages that sell",
+        "d4": "Fast, campaign-specific landing pages built to maximize conversion rate.",
+        "t5": "Full conversion tracking",
+        "d5": "Pixel setup and measurement of every click and lead - know exactly where customers come from.",
+        "t6": "Transparent reporting",
+        "d6": "A clear monthly report: what you spent, how many leads you got, and cost per lead."
+      }
+    },
+    "consulting": {
+      "title": "Tech consulting",
+      "sub": "The right technical decisions from the start save you months and budgets - we accompany you from idea to team building and launch.",
+      "features": {
+        "t1": "Choosing the right tech",
+        "d1": "We define the stack and architecture that fit your project size and budget.",
+        "t2": "Code & performance review",
+        "d2": "A full audit of your current project: code quality, security, and speed.",
+        "t3": "Product & MVP planning",
+        "d3": "We help you scope the smartest first version to test your idea at minimal cost.",
+        "t4": "Realistic cost estimates",
+        "d4": "A clear timeline and budget before you start - no surprises later.",
+        "t5": "Team building & vetting",
+        "d5": "We help you select developers and assess their level before hiring.",
+        "t6": "Ongoing guidance",
+        "d6": "Recurring sessions with your team to track execution and unblock issues."
+      }
+    },
+    "learnMore": "Learn more"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved. Check the link or go back to the homepage.",
+    "home": "Back to home",
+    "code": "404"
+  }
+}
